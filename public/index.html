@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f10">
+  <title>NDIO — THE FUTURE OF SHOPPING.</title>
+  <meta name="description" content="NDIO. Everything you need. One extraordinary marketplace.">
+  <meta property="og:title" content="NDIO — THE FUTURE OF SHOPPING.">
+  <meta property="og:description" content="Everything you need. One extraordinary marketplace.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+  <link rel="apple-touch-icon" href="favicon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="loader" class="loader" aria-hidden="true"><div class="loader-inner"><div class="logo-plate logo-plate-lg"><img class="logo-full" src="images/ndio-logo-full.png" alt="NDIO — Noble Dealers and Importation Organisation" width="735" height="311"></div><div class="loader-bar"><i></i></div></div></div>
+
+  <a href="#main" class="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <button class="icon-btn only-mobile" data-action="toggle-menu" aria-label="Menu" aria-expanded="false"><svg class="i" data-i="menu"></svg></button>
+      <a href="#/" class="logo" aria-label="NDIO home"><img class="logo-img" src="images/ndio-logo.png" alt="NDIO" width="44" height="44"></a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="#/" data-nav="">Home</a><a href="#/shop" data-nav="shop">Shop</a><a href="#/categories" data-nav="categories">Categories</a>
+        <a href="#/flash-deals" data-nav="flash-deals">Flash Deals</a><a href="#/new-arrivals" data-nav="new-arrivals">New Arrivals</a><a href="#/brands" data-nav="brands">Brands</a>
+      </nav>
+      <form class="search-box" id="search-form" role="search"><svg class="i" data-i="search"></svg><input id="search-input" type="search" placeholder="Search products, brands, categories…" aria-label="Search products" autocomplete="off"></form>
+      <div class="header-actions">
+        <button class="icon-btn only-mobile" data-action="toggle-search" aria-label="Search"><svg class="i" data-i="search"></svg></button>
+        <a href="#/orders" class="icon-btn hide-mobile" aria-label="My orders" title="My orders"><svg class="i" data-i="user"></svg></a>
+        <a href="#/wishlist" class="icon-btn hide-mobile" aria-label="Wishlist"><svg class="i" data-i="heart"></svg><span class="badge" id="wish-count" hidden>0</span></a>
+        <button class="icon-btn" data-action="open-cart" aria-label="Open cart"><svg class="i" data-i="cart"></svg><span class="badge" id="cart-count" hidden>0</span></button>
+      </div>
+    </div>
+    <div class="mobile-search" id="mobile-search" hidden><form id="search-form-m" role="search"><svg class="i" data-i="search"></svg><input type="search" placeholder="Search products…" aria-label="Search products"></form></div>
+    <nav class="mobile-menu" id="mobile-menu" hidden aria-label="Mobile">
+      <a href="#/">Home</a><a href="#/shop">Shop</a><a href="#/categories">Categories</a><a href="#/flash-deals">Flash Deals</a><a href="#/new-arrivals">New Arrivals</a><a href="#/brands">Brands</a><a href="#/wishlist">Wishlist</a><a href="#/orders">My orders</a>
+    </nav>
+  </header>
+
+  <main id="main"></main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <section class="newsletter glass">
+        <div><h2>Join the future of shopping</h2><p>Exclusive deals and new arrivals, straight to your inbox.</p></div>
+        <form id="newsletter-form"><input type="email" required placeholder="Your email address" aria-label="Email address"><button class="btn btn-teal">Subscribe</button></form>
+      </section>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#/" class="logo-plate" aria-label="NDIO home"><img class="logo-full" src="images/ndio-logo-full.png" alt="NDIO — Noble Dealers and Importation Organisation" width="735" height="311"></a>
+          <p>A premium marketplace. Starting in Tanzania, expanding across East Africa and, one day, the world.</p>
+          <ul class="contact" id="footer-contact"></ul>
+        </div>
+        <div><h3>Shop</h3><a href="#/shop">All products</a><a href="#/categories">Categories</a><a href="#/flash-deals">Flash deals</a><a href="#/new-arrivals">New arrivals</a><a href="#/brands">Brands</a></div>
+        <div><h3>Support</h3><a href="#/help">Help centre</a><a href="#/orders">My orders</a><a href="#/help/delivery">Delivery</a><a href="#/help/returns">Returns &amp; refunds</a></div>
+        <div><h3>Company</h3><a href="#/legal/terms">Terms of service</a><a href="#/legal/privacy">Privacy policy</a><a href="#/legal/refunds">Refund policy</a></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> NDIO. All rights reserved.</span><span>THE FUTURE OF SHOPPING.</span></div>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="Primary">
+    <a href="#/" data-nav=""><svg class="i" data-i="home"></svg>Home</a>
+    <a href="#/categories" data-nav="categories"><svg class="i" data-i="grid"></svg>Categories</a>
+    <a href="#/shop" data-nav="shop"><svg class="i" data-i="search"></svg>Search</a>
+    <button data-action="open-cart"><svg class="i" data-i="cart"></svg>Cart<span class="badge" id="cart-count-m" hidden>0</span></button>
+    <a href="#/orders" data-nav="orders"><svg class="i" data-i="user"></svg>Account</a>
+  </nav>
+
+  <div class="backdrop" id="backdrop" hidden></div>
+  <aside class="drawer" id="cart-drawer" role="dialog" aria-label="Shopping cart" aria-hidden="true"></aside>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

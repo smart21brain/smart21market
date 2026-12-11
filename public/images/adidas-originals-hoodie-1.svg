@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+<defs><radialGradient id="g" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#14b8a6" stop-opacity=".28"/><stop offset="1" stop-color="#07090a"/></radialGradient></defs>
+<rect width="600" height="600" fill="url(#g)"/>
+<rect x="150" y="150" width="300" height="220" rx="28" fill="none" stroke="#2dd4bf" stroke-opacity=".5" stroke-width="3" stroke-dasharray="10 10"/>
+<text x="300" y="275" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#e6f4f1">Adidas</text>
+<text x="300" y="315" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#8fb5ad">Hoodie</text>
+<text x="300" y="450" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#5f7f79" letter-spacing="2">PHOTO COMING SOON</text>
+</svg>
