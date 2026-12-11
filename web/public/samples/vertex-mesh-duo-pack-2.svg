@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+<defs><radialGradient id="bg" cx="30%" cy="30%" r="90%"><stop offset="0" stop-color="#e2e8f0" stop-opacity=".5"/><stop offset="1" stop-color="#0b0f10"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b4547"/><stop offset=".5" stop-color="#151b1c"/><stop offset="1" stop-color="#050707"/></linearGradient>
+<linearGradient id="tealg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+<linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="600" height="600" fill="url(#bg)"/>
+<ellipse cx="300" cy="520" rx="170" ry="16" fill="#000" opacity=".55"/>
+<g transform="translate(300 300) rotate(-6) scale(1.12) translate(-300 -300)">
+<path d="M180 120 L160 330 M420 120 L440 330 M300 90 V330" stroke="#2a3436" stroke-width="16" stroke-linecap="round"/>
+<rect x="90" y="330" width="420" height="120" rx="26" fill="url(#metal)" stroke="#3a4547" stroke-width="3"/>
+<circle cx="160" cy="390" r="9" fill="#e2e8f0" filter="url(#glow)"/><circle cx="212" cy="390" r="9" fill="#e2e8f0" filter="url(#glow)"/><circle cx="264" cy="390" r="9" fill="#e2e8f0" filter="url(#glow)"/><circle cx="316" cy="390" r="9" fill="#e2e8f0" filter="url(#glow)"/>
+<rect x="380" y="378" width="100" height="24" rx="8" fill="#050707"/></g>
+</svg>
