@@ -36,7 +36,7 @@ auth.post('/register', rateLimit('register', 10, 3600), async (c) => {
     `INSERT INTO users (email, password_hash, full_name, phone, role_id) VALUES (?, ?, ?, ?, 3)`,
   ).bind(data.email, hash, data.full_name, data.phone ?? null).run();
   const userId = res.meta.last_row_id as number;
-  await c.env.DB.prepare(`INSERT INTO notifications (user_id, type, title, body) VALUES (?, 'info', 'Welcome to SMART21MARKET', 'Your account is ready. Start exploring the future of shopping.')`).bind(userId).run();
+  await c.env.DB.prepare(`INSERT INTO notifications (user_id, type, title, body) VALUES (?, 'info', 'Welcome to NDIO', 'Your account is ready. Start exploring the future of shopping.')`).bind(userId).run();
   await mergeGuestCart(c.env.DB, userId, c.req.header('X-Cart-Token'));
   return c.json(await sessionFor(c, userId), 201);
 });

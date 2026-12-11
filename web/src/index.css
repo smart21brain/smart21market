@@ -3,33 +3,33 @@
 @tailwind utilities;
 
 :root {
-  --bg: #0b0f10;
-  --teal: #2dd4bf;
-  --teal-2: #14b8a6;
-  --emerald: #34d399;
+  --bg: #0a0f17;
+  --teal: #29a6ee;
+  --teal-2: #0492de;
+  --emerald: #4fb8f5;
 }
 
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
   background: var(--bg);
-  color: #e6f1ef;
+  color: #e8f0f8;
   font-family: 'Inter', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
-/* ambient emerald/teal glows, like the reference's moody dark-teal backdrop */
+/* ambient blue glows matching the NDIO logo */
 body::before {
   content: '';
   position: fixed; inset: 0; z-index: -2; pointer-events: none;
   background:
-    radial-gradient(900px 500px at 85% -10%, rgba(20, 184, 166, 0.16), transparent 60%),
-    radial-gradient(700px 500px at -10% 40%, rgba(16, 185, 129, 0.10), transparent 60%),
-    radial-gradient(800px 600px at 60% 110%, rgba(45, 212, 191, 0.09), transparent 60%),
-    #0b0f10;
+    radial-gradient(900px 500px at 85% -10%, rgba(4, 146, 222, 0.18), transparent 60%),
+    radial-gradient(700px 500px at -10% 40%, rgba(2, 103, 181, 0.14), transparent 60%),
+    radial-gradient(800px 600px at 60% 110%, rgba(4, 146, 222, 0.10), transparent 60%),
+    #0a0f17;
 }
-::selection { background: rgba(45, 212, 191, 0.35); }
-* { scrollbar-width: thin; scrollbar-color: #2e4144 transparent; }
+::selection { background: rgba(4, 146, 222, 0.40); }
+* { scrollbar-width: thin; scrollbar-color: #2e4258 transparent; }
 
 @layer components {
   .glass {
@@ -42,7 +42,7 @@ body::before {
     @apply rounded-2xl border border-white/[0.07] bg-ink-850/90 transition-all duration-300;
   }
   .btn-teal {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-teal-grad px-5 py-2.5 text-sm font-semibold text-ink-950 shadow-glow transition-all duration-300 hover:shadow-glow-lg hover:brightness-110 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-teal-grad px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition-all duration-300 hover:shadow-glow-lg hover:brightness-110 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none;
   }
   .btn-ghost {
     @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sm font-semibold text-white backdrop-blur transition-all duration-300 hover:border-teal-400/60 hover:bg-white/[0.08] active:scale-[0.97] disabled:opacity-50;
@@ -74,16 +74,16 @@ body::before {
 }
 
 /* toggle switch like the reference sidebar */
-.switch { position: relative; width: 38px; height: 22px; border-radius: 999px; background: #2e4144; transition: background .25s; flex: none; }
+.switch { position: relative; width: 38px; height: 22px; border-radius: 999px; background: #2e4258; transition: background .25s; flex: none; }
 .switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .25s; }
-.switch[data-on='true'] { background: linear-gradient(135deg, #14b8a6, #34d399); box-shadow: 0 0 12px rgba(45,212,191,.45); }
+.switch[data-on='true'] { background: linear-gradient(135deg, #0267b5, #0492de); box-shadow: 0 0 12px rgba(4,146,222,.5); }
 .switch[data-on='true']::after { transform: translateX(16px); }
 
 /* dual range slider */
 .range-dual { position: relative; height: 22px; }
 .range-dual input[type='range'] { position: absolute; inset: 0; width: 100%; margin: 0; pointer-events: none; appearance: none; background: transparent; }
-.range-dual input[type='range']::-webkit-slider-thumb { pointer-events: auto; appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #2dd4bf; border: 2px solid #0b0f10; box-shadow: 0 0 10px rgba(45,212,191,.7); cursor: pointer; }
-.range-dual input[type='range']::-moz-range-thumb { pointer-events: auto; width: 14px; height: 14px; border-radius: 50%; background: #2dd4bf; border: 2px solid #0b0f10; box-shadow: 0 0 10px rgba(45,212,191,.7); cursor: pointer; }
+.range-dual input[type='range']::-webkit-slider-thumb { pointer-events: auto; appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #29a6ee; border: 2px solid #0a0f17; box-shadow: 0 0 10px rgba(4,146,222,.7); cursor: pointer; }
+.range-dual input[type='range']::-moz-range-thumb { pointer-events: auto; width: 14px; height: 14px; border-radius: 50%; background: #29a6ee; border: 2px solid #0a0f17; box-shadow: 0 0 10px rgba(4,146,222,.7); cursor: pointer; }
 
 .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
 .no-scrollbar::-webkit-scrollbar { display: none; }

@@ -1,21 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Star, ShoppingBag } from 'lucide-react';
+import { Star } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export function Logo({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
-  const s = size === 'lg' ? 'text-3xl' : size === 'sm' ? 'text-base' : 'text-xl';
-  return (
-    <span className={`inline-flex items-center gap-2 font-display font-extrabold tracking-tight ${s}`}>
-      <span className="relative grid h-[1.35em] w-[1.35em] place-items-center rounded-lg bg-teal-grad text-ink-950 shadow-glow">
-        <ShoppingBag size={size === 'lg' ? 22 : 16} strokeWidth={2.6} />
-      </span>
-      <span className="leading-none">
-        <span className="text-white">SMART</span>
-        <span className="bg-teal-grad bg-clip-text text-transparent">21</span>
-        <span className="text-white">MARKET</span>
-      </span>
-    </span>
-  );
+  const h = size === 'lg' ? 'h-20' : size === 'sm' ? 'h-9' : 'h-11';
+  return <img src="/ndio-logo.png" alt="NDIO" className={`${h} w-auto select-none drop-shadow-[0_0_14px_rgba(4,146,222,0.35)]`} draggable={false} />;
 }
 
 export function Stars({ value, count, size = 13 }: { value: number; count?: number; size?: number }) {
@@ -120,7 +109,7 @@ export function Particles({ count = 38 }: { count?: number }) {
         if (p.y < -5) { p.y = h + 5; p.x = Math.random() * w; }
         if (p.x < -5) p.x = w + 5; if (p.x > w + 5) p.x = -5;
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(45,212,191,${p.a})`; ctx.shadowColor = 'rgba(45,212,191,.8)'; ctx.shadowBlur = 8; ctx.fill();
+        ctx.fillStyle = `rgba(4,146,222,${p.a})`; ctx.shadowColor = 'rgba(4,146,222,.8)'; ctx.shadowBlur = 8; ctx.fill();
       }
       raf = requestAnimationFrame(tick);
     };

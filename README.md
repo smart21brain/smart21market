@@ -1,4 +1,4 @@
-# SMART21MARKET — THE FUTURE OF SHOPPING.
+# NDIO — THE FUTURE OF SHOPPING.
 
 A multi-vendor marketplace built for Cloudflare: **React + Vite + TypeScript + Tailwind + Framer Motion** on Pages, a **Hono API on Workers**, **D1** for all business data and **R2** for images.
 

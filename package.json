@@ -2,7 +2,7 @@
   "name": "smart21market",
   "private": true,
   "version": "1.0.0",
-  "description": "SMART21MARKET - THE FUTURE OF SHOPPING. Multi-vendor marketplace on Cloudflare Pages + Workers + D1 + R2.",
+  "description": "NDIO - THE FUTURE OF SHOPPING. Multi-vendor marketplace on Cloudflare Pages + Workers + D1 + R2.",
   "workspaces": ["web", "worker"],
   "scripts": {
     "dev:worker": "npm run dev -w worker",
@@ -13,6 +13,7 @@
     "db:seed:local": "npm run db:seed:local -w worker",
     "db:reset:local": "npm run db:reset:local -w worker",
     "deploy:worker": "npm run deploy -w worker",
-    "deploy:web": "npm run deploy -w web"
+    "deploy:web": "npm run deploy -w web",
+    "deploy": "npm run deploy:worker && npm run deploy:web"
   }
 }

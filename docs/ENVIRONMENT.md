@@ -6,7 +6,7 @@ Nothing secret is stored in the repository or the frontend. Secrets are Cloudfla
 
 | Name | Purpose | Example |
 |---|---|---|
-| `ALLOWED_ORIGIN` | Exact origin of your storefront. Used for CORS, sitemap/robots and payment return URLs. | `https://smart21market.com` |
+| `ALLOWED_ORIGIN` | Exact origin of your storefront. Used for CORS, sitemap/robots and payment return URLs. | `https://ndio.com` |
 | `PAYMENT_MODE` | `sandbox` (default, nothing is charged or faked) or `live`. | `sandbox` |
 | `DEFAULT_CURRENCY` | Currency code for orders. | `TZS` |
 | `DEFAULT_COMMISSION_RATE` | Rate given to newly registered sellers (admin can change per seller). | `0.10` |

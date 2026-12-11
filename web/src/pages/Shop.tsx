@@ -115,7 +115,7 @@ export default function Shop({ mode = 'all' }: { mode?: 'all' | 'flash' | 'new' 
   }, [sp, setSp]);
 
   const title = mode === 'flash' ? 'Flash Deals' : mode === 'new' ? 'New Arrivals' : sp.get('q') ? `Results for “${sp.get('q')}”` : 'Homepage';
-  useSeo({ title: `${mode === 'all' && !sp.get('q') ? 'Shop' : title} — SMART21MARKET`, description: 'Browse products from verified sellers on SMART21MARKET.' });
+  useSeo({ title: `${mode === 'all' && !sp.get('q') ? 'Shop' : title} — NDIO`, description: 'Browse products from verified sellers on NDIO.' });
 
   const page = parseInt(sp.get('page') ?? '1') || 1;
   const pages = Math.max(1, Math.ceil((data?.total ?? 0) / 12));
@@ -134,7 +134,7 @@ export default function Shop({ mode = 'all' }: { mode?: 'all' | 'flash' | 'new' 
               <p className="mt-0.5 text-sm text-white/50">{loading ? 'Loading…' : `${data?.total ?? 0} product${data?.total === 1 ? '' : 's'}`}</p></div>
             <div className="flex items-center gap-2">
               <button onClick={imageSearch} className="btn-ghost !px-3 !py-2" aria-label="Search by image"><Camera size={15} /><span className="hidden sm:inline">Image search</span></button>
-              <button onClick={() => setDrawer(true)} className="btn-ghost !px-3 !py-2 lg:hidden"><SlidersHorizontal size={15} />Filters{activeCount > 0 && <span className="ml-1 rounded-full bg-teal-400 px-1.5 text-[10px] font-bold text-ink-950">{activeCount}</span>}</button>
+              <button onClick={() => setDrawer(true)} className="btn-ghost !px-3 !py-2 lg:hidden"><SlidersHorizontal size={15} />Filters{activeCount > 0 && <span className="ml-1 rounded-full bg-teal-400 px-1.5 text-[10px] font-bold text-white">{activeCount}</span>}</button>
               <label className="flex items-center gap-2 text-sm text-white/55"><span className="hidden sm:inline">Sort by</span>
                 <select value={effective.get('sort') ?? 'popular'} onChange={(e) => update('sort', e.target.value)} aria-label="Sort products" className="glass rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-teal-400/60">
                   {SORTS.map(([v, l]) => <option key={v} value={v} className="bg-ink-800">{l}</option>)}</select></label>

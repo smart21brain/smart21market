@@ -210,7 +210,7 @@ const P = [
 
 // ---------------------------------------------------------------- build SQL
 const sql = [];
-sql.push('-- SMART21MARKET sample seed data. EVERYTHING here is demo data (products.is_sample = 1).');
+sql.push('-- NDIO sample seed data. EVERYTHING here is demo data (products.is_sample = 1).');
 sql.push('-- Regenerate with: node scripts/generate-seed.mjs');
 sql.push('PRAGMA foreign_keys = ON;');
 
@@ -300,10 +300,10 @@ const zones = [['Dar es Salaam', 5000, 150000, '1-2'], ['Pwani', 8000, 200000, '
 zones.forEach(([r, f, free, eta]) => sql.push(`INSERT INTO delivery_zones (region,fee,free_over,eta_days) VALUES (${q(r)},${f},${free},${q(eta)});`));
 sql.push(`INSERT INTO delivery_methods (code,name,fee_multiplier,extra_fee,provider) VALUES ('standard','Standard delivery',1,0,'in_house'),('express','Express delivery',1.6,3000,'in_house'),('pickup','Store pickup (free)',0,0,'pickup');`);
 sql.push(`INSERT INTO banners (title,subtitle,link,sort_order) VALUES ('Flash Deals — up to 20% off','Limited-time offers on sample products','/flash-deals',1);`);
-const settings = [['site_name', 'SMART21MARKET'], ['tagline', 'THE FUTURE OF SHOPPING.'], ['default_currency', 'TZS'], ['default_commission_rate', '0.10'], ['support_email', 'support@smart21market.example'], ['support_phone', '+255 700 000 000'], ['company_address', 'Dar es Salaam, Tanzania']];
+const settings = [['site_name', 'NDIO'], ['tagline', 'THE FUTURE OF SHOPPING.'], ['default_currency', 'TZS'], ['default_commission_rate', '0.10'], ['support_email', 'support@ndio.example'], ['support_phone', '+255 700 000 000'], ['company_address', 'Dar es Salaam, Tanzania']];
 settings.forEach(([k, v]) => sql.push(`INSERT INTO settings (key,value) VALUES (${q(k)},${q(v)});`));
 sql.push(`INSERT INTO addresses (user_id,label,full_name,phone,line1,city,region,country,is_default) VALUES (5,'Home','Demo Customer','+255700000005','Samora Avenue 12','Dar es Salaam','Dar es Salaam','Tanzania',1);`);
-sql.push(`INSERT INTO notifications (user_id,type,title,body) VALUES (5,'info','Welcome to SMART21MARKET','This account is a demo account seeded with sample data.');`);
+sql.push(`INSERT INTO notifications (user_id,type,title,body) VALUES (5,'info','Welcome to NDIO','This account is a demo account seeded with sample data.');`);
 
 writeFileSync(path.join(seedDir, 'seed.sql'), sql.join('\n') + '\n');
 console.log(`Seed written: ${P.length} sample products, ${variantId} variants, ${categories.length} categories.`);

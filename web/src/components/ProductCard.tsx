@@ -36,7 +36,7 @@ function ProductCardBase({ p, highlight = false, showTimer = false }: { p: Produ
             className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ${p.image2 ? 'group-hover:opacity-0' : 'group-hover:scale-105'}`} />}
           {p.image2 && <img src={mediaUrl(p.image2)} alt="" loading="lazy" decoding="async" aria-hidden="true" className="absolute inset-0 h-full w-full scale-105 object-cover opacity-0 transition-all duration-500 group-hover:scale-100 group-hover:opacity-100" />}
           <div className="absolute left-2 top-2 flex flex-col gap-1">
-            {pct > 0 && <span className="rounded-md bg-teal-grad px-2 py-0.5 text-[11px] font-bold text-ink-950">-{pct}%</span>}
+            {pct > 0 && <span className="rounded-md bg-teal-grad px-2 py-0.5 text-[11px] font-bold text-white">-{pct}%</span>}
             {!p.in_stock && <span className="rounded-md bg-red-500/90 px-2 py-0.5 text-[11px] font-bold">Sold out</span>}
           </div>
           {p.is_sample && <span className="absolute bottom-2 left-2 rounded bg-black/60 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-white/60 backdrop-blur">Sample</span>}

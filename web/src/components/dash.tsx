@@ -44,7 +44,7 @@ export function Table({ head, children, empty }: { head: string[]; children: Rea
 }
 
 /** Real-data bar chart (inline SVG, no library). Hover/focus shows exact value. */
-export function BarChart({ data, valueKey, labelKey, format = (n: number) => String(n), height = 180, color = '#2dd4bf' }: { data: any[]; valueKey: string; labelKey: string; format?: (n: number) => string; height?: number; color?: string }) {
+export function BarChart({ data, valueKey, labelKey, format = (n: number) => String(n), height = 180, color = '#29a6ee' }: { data: any[]; valueKey: string; labelKey: string; format?: (n: number) => string; height?: number; color?: string }) {
   const [hover, setHover] = useState<number | null>(null);
   if (!data.length) return <div className="grid place-items-center text-sm text-white/40" style={{ height }}>No data for this period yet</div>;
   const max = Math.max(1, ...data.map((d) => d[valueKey]));

@@ -96,7 +96,7 @@ admin.patch('/products/:id/status', async (c) => {
   if (!p) throw notFound('Product not found');
   if (d.status === 'approved' && p.verification_status !== 'verified') throw bad('Verify the seller before approving their products');
   await c.env.DB.prepare('UPDATE products SET status = ?, updated_at = ? WHERE id = ?').bind(d.status, nowIso(), pid).run();
-  await c.env.DB.prepare(`INSERT INTO notifications (user_id, type, title, body) VALUES (?, 'product', ?, ?)`).bind(p.user_id, `Product ${d.status}: ${p.name}`, d.status === 'approved' ? 'Your product is now live on SMART21MARKET.' : 'Your product status was updated by an administrator.').run();
+  await c.env.DB.prepare(`INSERT INTO notifications (user_id, type, title, body) VALUES (?, 'product', ?, ?)`).bind(p.user_id, `Product ${d.status}: ${p.name}`, d.status === 'approved' ? 'Your product is now live on NDIO.' : 'Your product status was updated by an administrator.').run();
   return c.json({ ok: true });
 });
 

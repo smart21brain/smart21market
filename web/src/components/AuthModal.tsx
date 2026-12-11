@@ -19,7 +19,7 @@ export default function AuthModal({ open, onClose, initial = 'login' }: { open: 
     e.preventDefault(); setErr(''); setBusy(true);
     try {
       const u = mode === 'login' ? await login(f.email, f.password) : await register({ full_name: f.full_name, email: f.email, password: f.password, phone: f.phone || undefined });
-      toast(mode === 'login' ? `Welcome back, ${u.full_name.split(' ')[0]}` : 'Account created. Welcome to SMART21MARKET!');
+      toast(mode === 'login' ? `Welcome back, ${u.full_name.split(' ')[0]}` : 'Account created. Welcome to NDIO!');
       onClose();
       if (u.role === 'admin' && mode === 'login') nav('/admin'); else if (u.role === 'seller' && mode === 'login') nav('/seller');
     } catch (e2) { setErr(errMsg(e2)); }

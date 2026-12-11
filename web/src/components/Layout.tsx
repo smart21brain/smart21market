@@ -38,7 +38,7 @@ function AccountMenu({ onNeedLogin }: { onNeedLogin: () => void }) {
   return (
     <div className="relative" onClick={(e) => e.stopPropagation()}>
       <button onClick={() => setOpen(!open)} aria-haspopup="menu" aria-expanded={open} className="glass flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium hover:border-teal-400/50">
-        <span className="grid h-6 w-6 place-items-center rounded-full bg-teal-grad text-xs font-bold text-ink-950">{user.full_name[0]?.toUpperCase()}</span>
+        <span className="grid h-6 w-6 place-items-center rounded-full bg-teal-grad text-xs font-bold text-white">{user.full_name[0]?.toUpperCase()}</span>
         <span className="hidden max-w-[90px] truncate xl:inline">{user.full_name.split(' ')[0]}</span>
       </button>
       <AnimatePresence>
@@ -151,20 +151,20 @@ function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2">
             <Logo />
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/55">SMART21MARKET is a premium multi-vendor marketplace. Starting in Tanzania, expanding across East Africa and, one day, the world.</p>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/55">NDIO is a premium multi-vendor marketplace. Starting in Tanzania, expanding across East Africa and, one day, the world.</p>
             <div className="mt-5 space-y-2 text-sm text-white/65">
               <div className="flex items-center gap-2"><MapPin size={15} className="text-teal-400" /> Dar es Salaam, Tanzania</div>
-              <div className="flex items-center gap-2"><Mail size={15} className="text-teal-400" /> support@smart21market.example</div>
+              <div className="flex items-center gap-2"><Mail size={15} className="text-teal-400" /> support@ndio.example</div>
               <div className="flex items-center gap-2"><Phone size={15} className="text-teal-400" /> +255 700 000 000</div>
             </div>
             <div className="mt-5 flex gap-2">{[Facebook, Instagram, Twitter, Youtube].map((I, i) => <a key={i} href="#" onClick={(e) => e.preventDefault()} aria-label={['Facebook', 'Instagram', 'X', 'YouTube'][i]} className="glass grid h-9 w-9 place-items-center rounded-full text-white/70 transition hover:border-teal-400/60 hover:text-teal-300"><I size={16} /></a>)}</div>
           </div>
           {col('Shop', [['All products', '/shop'], ['Categories', '/categories'], ['Flash deals', '/flash-deals'], ['New arrivals', '/new-arrivals'], ['Brands', '/brands']])}
           {col('Support', [['Help centre', '/help'], ['Track my order', '/account/orders'], ['Delivery information', '/help#delivery'], ['Returns & refunds', '/help#returns']])}
-          {col('Company', [['Sell on SMART21MARKET', '/sell'], ['Terms of service', '/legal/terms'], ['Privacy policy', '/legal/privacy'], ['Refund policy', '/legal/refunds']])}
+          {col('Company', [['Sell on NDIO', '/sell'], ['Terms of service', '/legal/terms'], ['Privacy policy', '/legal/privacy'], ['Refund policy', '/legal/refunds']])}
         </div>
         <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-xs text-white/40 sm:flex-row">
-          <span>© {new Date().getFullYear()} SMART21MARKET. All rights reserved.</span><span>THE FUTURE OF SHOPPING.</span>
+          <span>© {new Date().getFullYear()} NDIO. All rights reserved.</span><span>THE FUTURE OF SHOPPING.</span>
         </div>
       </div>
     </footer>
@@ -182,7 +182,7 @@ function BottomNav({ onAccount }: { onAccount: () => void }) {
       <NavLink to="/categories" className={active}><LayoutGrid size={21} />Categories</NavLink>
       <NavLink to="/shop" className={active}><Search size={21} />Search</NavLink>
       <button onClick={() => setCartOpen(true)} className={`${item} relative text-white/55`} aria-label={`Cart, ${cart.count} items`}>
-        <ShoppingBag size={21} />Cart{cart.count > 0 && <span className="absolute right-[22%] top-1 grid h-4 min-w-4 place-items-center rounded-full bg-teal-grad px-1 text-[9px] font-bold text-ink-950">{cart.count}</span>}
+        <ShoppingBag size={21} />Cart{cart.count > 0 && <span className="absolute right-[22%] top-1 grid h-4 min-w-4 place-items-center rounded-full bg-teal-grad px-1 text-[9px] font-bold text-white">{cart.count}</span>}
       </button>
       <button onClick={() => (user ? nav('/account') : onAccount())} className={`${item} text-white/55`}><UserIcon size={21} />Account</button>
     </nav>
@@ -201,15 +201,15 @@ export default function Layout() {
   useEffect(() => { const h = () => setAuthOpen(true); window.addEventListener('s21:need-login', h); return () => window.removeEventListener('s21:need-login', h); }, []);
 
   const iconBtn = 'glass relative grid h-10 w-10 place-items-center rounded-xl transition hover:border-teal-400/50 hover:text-teal-300';
-  const badge = (n: number) => n > 0 && <span className="absolute -right-1 -top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-teal-grad px-1 text-[10px] font-bold text-ink-950 shadow-glow">{n}</span>;
+  const badge = (n: number) => n > 0 && <span className="absolute -right-1 -top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-teal-grad px-1 text-[10px] font-bold text-white shadow-glow">{n}</span>;
 
   return (
     <div className="min-h-screen">
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[300] focus:rounded-lg focus:bg-teal-400 focus:px-3 focus:py-2 focus:text-ink-950">Skip to content</a>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[300] focus:rounded-lg focus:bg-teal-400 focus:px-3 focus:py-2 focus:text-white">Skip to content</a>
       <header className="glass-strong sticky top-0 z-50 border-b border-white/[0.07]">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
           <button onClick={() => setMenu(!menu)} aria-label="Menu" aria-expanded={menu} className="rounded-lg p-1.5 text-white/80 md:hidden"><Menu size={22} /></button>
-          <Link to="/" aria-label="SMART21MARKET home" className="shrink-0"><Logo size="md" /></Link>
+          <Link to="/" aria-label="NDIO home" className="shrink-0"><Logo size="md" /></Link>
           <nav aria-label="Main" className="ml-4 hidden items-center gap-1 lg:flex">
             {NAV.map((n) => <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => `relative rounded-lg px-3 py-2 text-sm font-medium transition ${isActive ? 'text-teal-300' : 'text-white/70 hover:text-white'}`}>
               {({ isActive }) => <>{n.label}{isActive && <motion.span layoutId="navline" className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-teal-grad shadow-glow" />}</>}

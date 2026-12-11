@@ -4,28 +4,33 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Palette taken from the reference: charcoal/black base + emerald-turquoise glow
+        // NDIO palette: deep navy base + logo blue accent (key names kept as 'teal' so existing classes still work)
         ink: {
-          950: '#07090a',
-          900: '#0b0f10',
-          850: '#0e1415',
-          800: '#121a1b',
-          700: '#182223',
-          600: '#223032',
-          500: '#2e4144',
+          950: '#060a10',
+          900: '#0a0f17',
+          850: '#0d141d',
+          800: '#111a25',
+          700: '#17232f',
+          600: '#212f3f',
+          500: '#2e4258',
         },
         teal: {
-          glow: '#2dd4bf',
-          300: '#5eead4',
-          400: '#2dd4bf',
-          500: '#14b8a6',
-          600: '#0d9488',
-          700: '#0f766e',
+          50: '#eef8ff',
+          100: '#d9efff',
+          200: '#b6e1fd',
+          800: '#023a68',
+          900: '#022b4d',
+          glow: '#29a6ee',
+          300: '#7fcdf8',
+          400: '#29a6ee',
+          500: '#0492de',
+          600: '#0267b5',
+          700: '#024a85',
         },
         emerald: {
-          400: '#34d399',
-          500: '#10b981',
-          600: '#059669',
+          400: '#4fb8f5',
+          500: '#1b9be8',
+          600: '#0b7fcb',
         },
       },
       fontFamily: {
@@ -33,11 +38,12 @@ export default {
         display: ['Sora', 'Inter', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        glow: '0 0 24px rgba(45, 212, 191, 0.35)',
-        'glow-lg': '0 0 48px rgba(45, 212, 191, 0.45)',
+        glow: '0 0 24px rgba(4, 146, 222, 0.40)',
+        'glow-lg': '0 0 48px rgba(4, 146, 222, 0.50)',
       },
       backgroundImage: {
-        'teal-grad': 'linear-gradient(135deg, #14b8a6 0%, #2dd4bf 50%, #34d399 100%)',
+        'teal-text': 'linear-gradient(135deg, #29a6ee 0%, #5cbdf5 50%, #9ad8fb 100%)',
+        'teal-grad': 'linear-gradient(135deg, #0257a3 0%, #0276c9 55%, #0492de 100%)',
       },
       keyframes: {
         shimmer: {

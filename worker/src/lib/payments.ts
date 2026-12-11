@@ -74,7 +74,7 @@ const stripeCard: PaymentProvider = {
     form.set('payment_intent_data[metadata][order_number]', input.orderNumber);
     form.set('line_items[0][quantity]', '1');
     form.set('line_items[0][price_data][currency]', input.currency.toLowerCase());
-    form.set('line_items[0][price_data][product_data][name]', `SMART21MARKET order ${input.orderNumber}`);
+    form.set('line_items[0][price_data][product_data][name]', `NDIO order ${input.orderNumber}`);
     // Stripe amounts are in the currency's smallest unit. Verify the TZS exponent for your account in Stripe's docs.
     form.set('line_items[0][price_data][unit_amount]', String(input.amount * 100));
     const res = await fetch('https://api.stripe.com/v1/checkout/sessions', {

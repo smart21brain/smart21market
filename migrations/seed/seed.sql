@@ -1,4 +1,4 @@
--- SMART21MARKET sample seed data. EVERYTHING here is demo data (products.is_sample = 1).
+-- NDIO sample seed data. EVERYTHING here is demo data (products.is_sample = 1).
 -- Regenerate with: node scripts/generate-seed.mjs
 PRAGMA foreign_keys = ON;
 INSERT INTO users (id,email,password_hash,full_name,phone,role_id) VALUES (1,'admin@smart21market.test','pbkdf2$100000$f+c8+Ln3sZbTwe9/JN/kRQ==$Dd1yKSAHzVu4cgaxf+wm7sYcB+O7VTC3iWgUZOL9MqY=','Platform Admin','+255700000001',1);
@@ -393,12 +393,12 @@ INSERT INTO delivery_zones (region,fee,free_over,eta_days) VALUES ('Zanzibar',15
 INSERT INTO delivery_zones (region,fee,free_over,eta_days) VALUES ('Other regions',18000,350000,'4-7');
 INSERT INTO delivery_methods (code,name,fee_multiplier,extra_fee,provider) VALUES ('standard','Standard delivery',1,0,'in_house'),('express','Express delivery',1.6,3000,'in_house'),('pickup','Store pickup (free)',0,0,'pickup');
 INSERT INTO banners (title,subtitle,link,sort_order) VALUES ('Flash Deals — up to 20% off','Limited-time offers on sample products','/flash-deals',1);
-INSERT INTO settings (key,value) VALUES ('site_name','SMART21MARKET');
+INSERT INTO settings (key,value) VALUES ('site_name','NDIO');
 INSERT INTO settings (key,value) VALUES ('tagline','THE FUTURE OF SHOPPING.');
 INSERT INTO settings (key,value) VALUES ('default_currency','TZS');
 INSERT INTO settings (key,value) VALUES ('default_commission_rate','0.10');
-INSERT INTO settings (key,value) VALUES ('support_email','support@smart21market.example');
+INSERT INTO settings (key,value) VALUES ('support_email','support@ndio.example');
 INSERT INTO settings (key,value) VALUES ('support_phone','+255 700 000 000');
 INSERT INTO settings (key,value) VALUES ('company_address','Dar es Salaam, Tanzania');
 INSERT INTO addresses (user_id,label,full_name,phone,line1,city,region,country,is_default) VALUES (5,'Home','Demo Customer','+255700000005','Samora Avenue 12','Dar es Salaam','Dar es Salaam','Tanzania',1);
-INSERT INTO notifications (user_id,type,title,body) VALUES (5,'info','Welcome to SMART21MARKET','This account is a demo account seeded with sample data.');
+INSERT INTO notifications (user_id,type,title,body) VALUES (5,'info','Welcome to NDIO','This account is a demo account seeded with sample data.');

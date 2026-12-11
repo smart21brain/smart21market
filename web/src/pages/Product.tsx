@@ -53,7 +53,7 @@ export default function Product() {
   const stock = variant?.stock ?? 0;
 
   useSeo({
-    title: p ? `${p.name} — SMART21MARKET` : 'Product — SMART21MARKET',
+    title: p ? `${p.name} — NDIO` : 'Product — NDIO',
     description: p ? p.description.slice(0, 155) : undefined,
     image: d?.images[0]?.url ? mediaUrl(d.images[0].url) : undefined,
     type: 'product',
@@ -102,7 +102,7 @@ export default function Product() {
               <motion.img key={img} src={mediaUrl(d.images[img]?.url)} alt={d.images[img]?.alt || p.name} initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}
                 onClick={() => setZoom(!zoom)} className={`aspect-square w-full cursor-zoom-in object-cover transition-transform duration-500 ${zoom ? 'scale-150 cursor-zoom-out' : ''}`} {...({ fetchpriority: 'high' } as object)} />
             </AnimatePresence>
-            {pct > 0 && <span className="absolute left-4 top-4 rounded-lg bg-teal-grad px-3 py-1 text-sm font-bold text-ink-950 shadow-glow">-{pct}%</span>}
+            {pct > 0 && <span className="absolute left-4 top-4 rounded-lg bg-teal-grad px-3 py-1 text-sm font-bold text-white shadow-glow">-{pct}%</span>}
             <button onClick={() => toggleWishlist(p.id)} aria-label="Toggle wishlist" aria-pressed={wishlist.has(p.id)} className="glass absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full"><Heart size={18} className={wishlist.has(p.id) ? 'fill-teal-400 text-teal-400' : ''} /></button>
             {d.images.length > 1 && <>
               <button onClick={prev} aria-label="Previous image" className="glass absolute left-3 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full"><ChevronLeft size={18} /></button>

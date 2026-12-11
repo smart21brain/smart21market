@@ -7,7 +7,7 @@ compatibility_flags = ["nodejs_compat"]
 # Non-secret configuration (safe to commit)
 # ---------------------------------------------------------------
 [vars]
-APP_NAME = "SMART21MARKET"
+APP_NAME = "NDIO"
 # Origin of the Pages site, used for CORS. Change to your real domain.
 ALLOWED_ORIGIN = "http://localhost:5173"
 # Public URL of the R2 bucket / media route. The Worker serves media at /api/media/*.

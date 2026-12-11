@@ -14,18 +14,18 @@ const LINKS = [['/account', 'Profile', UserIcon, true], ['/account/orders', 'My 
 export function AccountLayout() {
   const { user, authReady, logout, unread } = useApp();
   const nav = useNavigate();
-  useSeo({ title: 'My account — SMART21MARKET' });
+  useSeo({ title: 'My account — NDIO' });
   if (!authReady) return <div className="mx-auto max-w-6xl p-8"><Skeleton className="h-96" /></div>;
   if (!user) return <Navigate to="/" replace />;
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3"><span className="grid h-12 w-12 place-items-center rounded-2xl bg-teal-grad text-lg font-bold text-ink-950 shadow-glow">{user.full_name[0]}</span><div><h1 className="font-display text-xl font-bold">{user.full_name}</h1><p className="text-sm text-white/50">{user.email}</p></div></div>
+        <div className="flex items-center gap-3"><span className="grid h-12 w-12 place-items-center rounded-2xl bg-teal-grad text-lg font-bold text-white shadow-glow">{user.full_name[0]}</span><div><h1 className="font-display text-xl font-bold">{user.full_name}</h1><p className="text-sm text-white/50">{user.email}</p></div></div>
         <div className="flex gap-2">{user.role === 'seller' && <Link to="/seller" className="btn-ghost"><Store size={15} /> Seller dashboard</Link>}{user.role === 'admin' && <Link to="/admin" className="btn-ghost"><Shield size={15} /> Admin</Link>}</div>
       </div>
       <div className="grid gap-6 md:grid-cols-[230px_1fr]">
         <nav aria-label="Account" className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 md:mx-0 md:block md:space-y-1 md:px-0">
-          {LINKS.map(([to, label, I, end]) => <NavLink key={to} to={to} end={!!end} className={({ isActive }) => `relative flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${isActive ? 'bg-teal-400/12 text-teal-300 ring-1 ring-teal-400/30' : 'text-white/65 hover:bg-white/5 hover:text-white'}`}><I size={16} />{label}{label === 'Notifications' && unread > 0 && <span className="ml-auto rounded-full bg-teal-400 px-1.5 text-[10px] font-bold text-ink-950">{unread}</span>}</NavLink>)}
+          {LINKS.map(([to, label, I, end]) => <NavLink key={to} to={to} end={!!end} className={({ isActive }) => `relative flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${isActive ? 'bg-teal-400/12 text-teal-300 ring-1 ring-teal-400/30' : 'text-white/65 hover:bg-white/5 hover:text-white'}`}><I size={16} />{label}{label === 'Notifications' && unread > 0 && <span className="ml-auto rounded-full bg-teal-400 px-1.5 text-[10px] font-bold text-white">{unread}</span>}</NavLink>)}
           <button onClick={() => { logout(); nav('/'); }} className="flex shrink-0 items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium text-red-300 hover:bg-red-500/10 md:w-full"><LogOut size={16} /> Sign out</button>
         </nav>
         <div className="min-w-0"><Outlet /></div>

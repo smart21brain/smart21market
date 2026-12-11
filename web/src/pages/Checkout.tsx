@@ -19,7 +19,7 @@ const DELIVERY = [{ code: 'standard', name: 'Standard delivery', icon: Truck }, 
 export default function Checkout() {
   const { user, cart, refreshCart, toast, authReady } = useApp();
   const nav = useNavigate();
-  useSeo({ title: 'Checkout — SMART21MARKET' });
+  useSeo({ title: 'Checkout — NDIO' });
   const [step, setStep] = useState<2 | 3 | 4>(2);
   const [zones, setZones] = useState<{ region: string; fee: number; free_over: number | null; eta_days: string }[]>([]);
   const [methods, setMethods] = useState<Method[]>([]);
@@ -136,7 +136,7 @@ export default function Checkout() {
 
         <aside className="card-dark h-fit space-y-4 p-5 lg:sticky lg:top-24" aria-label="Order summary">
           <h2 className="font-display text-lg font-bold">Order summary</h2>
-          <ul className="max-h-60 space-y-3 overflow-y-auto pr-1">{cart.items.map((l) => <li key={l.item_id} className="flex items-center gap-3"><div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-black">{l.image_url && <img src={mediaUrl(l.image_url)} alt="" className="h-full w-full object-cover" />}<span className="absolute -right-0 -top-0 grid h-5 min-w-5 place-items-center rounded-bl-lg bg-teal-grad px-1 text-[10px] font-bold text-ink-950">{l.quantity}</span></div><div className="min-w-0 flex-1"><div className="truncate text-sm font-medium">{l.name}</div><div className="text-xs text-white/45">{[l.color, l.size].filter(Boolean).join(' · ')}</div></div><span className="text-sm font-semibold">{money(l.line_total)}</span></li>)}</ul>
+          <ul className="max-h-60 space-y-3 overflow-y-auto pr-1">{cart.items.map((l) => <li key={l.item_id} className="flex items-center gap-3"><div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-black">{l.image_url && <img src={mediaUrl(l.image_url)} alt="" className="h-full w-full object-cover" />}<span className="absolute -right-0 -top-0 grid h-5 min-w-5 place-items-center rounded-bl-lg bg-teal-grad px-1 text-[10px] font-bold text-white">{l.quantity}</span></div><div className="min-w-0 flex-1"><div className="truncate text-sm font-medium">{l.name}</div><div className="text-xs text-white/45">{[l.color, l.size].filter(Boolean).join(' · ')}</div></div><span className="text-sm font-semibold">{money(l.line_total)}</span></li>)}</ul>
           <div className="space-y-2.5 border-t border-white/10 pt-4">
             <Row label="Subtotal" value={money(quote?.subtotal ?? cart.subtotal)} />
             {(quote?.discount ?? cart.discount) > 0 && <Row label={`Discount${cart.coupon ? ` (${cart.coupon.code})` : ''}`} value={`- ${money(quote?.discount ?? cart.discount)}`} accent />}

@@ -30,12 +30,12 @@ function Hero({ data }: { data: HomeData | null }) {
     <section className="relative isolate overflow-hidden" aria-labelledby="hero-title">
       <Particles />
       <div className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-teal-500/20 blur-[120px]" />
-      <div className="pointer-events-none absolute -bottom-40 left-1/4 h-[420px] w-[420px] rounded-full bg-emerald-500/15 blur-[120px]" />
+      <div className="pointer-events-none absolute -bottom-40 left-1/4 h-[420px] w-[420px] rounded-full bg-emerald-500/20 blur-[120px]" />
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 md:py-20 lg:grid-cols-2 lg:py-24">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
           <span className="chip mb-5 gap-2 border-teal-400/30 bg-teal-400/10 text-teal-200"><Zap size={13} /> THE FUTURE OF SHOPPING.</span>
           <h1 id="hero-title" className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-            DISCOVER THE <span className="bg-teal-grad bg-clip-text text-transparent">FUTURE</span> OF SHOPPING.
+            DISCOVER THE <span className="bg-teal-text bg-clip-text text-transparent">FUTURE</span> OF SHOPPING.
           </h1>
           <p className="mt-5 max-w-lg text-base text-white/65 sm:text-lg">Everything you need. One extraordinary marketplace.</p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -89,7 +89,7 @@ function Row({ title, subtitle, to, items, timer = false }: { title: string; sub
 export default function Home() {
   const [data, setData] = useState<HomeData | null>(null);
   const [error, setError] = useState('');
-  useSeo({ title: 'SMART21MARKET — THE FUTURE OF SHOPPING.', description: 'Everything you need. One extraordinary marketplace.' });
+  useSeo({ title: 'NDIO — THE FUTURE OF SHOPPING.', description: 'Everything you need. One extraordinary marketplace.' });
   useEffect(() => { get<HomeData>('/api/catalog/home').then(setData).catch(() => setError('We could not load the store right now. Please refresh.')); }, []);
 
   return (

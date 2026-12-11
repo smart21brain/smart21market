@@ -14,7 +14,7 @@ export function CheckoutSteps({ step }: { step: 1 | 2 | 3 | 4 }) {
     <ol className="mb-8 flex items-center justify-between gap-1 sm:gap-3" aria-label="Checkout progress">
       {steps.map((s, i) => { const n = i + 1; const on = n === step, done = n < step; return (
         <li key={s} className="flex flex-1 items-center gap-2 last:flex-none" aria-current={on ? 'step' : undefined}>
-          <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border text-xs font-bold transition ${on ? 'border-teal-400 bg-teal-grad text-ink-950 shadow-glow' : done ? 'border-teal-400/60 bg-teal-400/20 text-teal-200' : 'border-white/15 text-white/40'}`}>{done ? '✓' : n}</span>
+          <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border text-xs font-bold transition ${on ? 'border-teal-400 bg-teal-grad text-white shadow-glow' : done ? 'border-teal-400/60 bg-teal-400/20 text-teal-200' : 'border-white/15 text-white/40'}`}>{done ? '✓' : n}</span>
           <span className={`hidden text-xs sm:block ${on ? 'font-semibold text-white' : 'text-white/45'}`}><span className="block text-[10px] uppercase tracking-widest text-white/35">Step {n}</span>{s}</span>
           {n < 4 && <span className={`mx-1 h-px flex-1 ${done ? 'bg-teal-400/60' : 'bg-white/10'}`} />}
         </li>); })}
@@ -27,7 +27,7 @@ export default function Cart() {
   const nav = useNavigate();
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
-  useSeo({ title: 'Shopping cart — SMART21MARKET' });
+  useSeo({ title: 'Shopping cart — NDIO' });
 
   const apply = async () => { if (!code.trim()) return; setBusy(true); if (await applyCoupon(code.trim())) setCode(''); setBusy(false); };
   const checkout = () => { if (!user) window.dispatchEvent(new CustomEvent('s21:need-login')); else nav('/checkout'); };

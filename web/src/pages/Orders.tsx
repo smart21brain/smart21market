@@ -21,7 +21,7 @@ export function Timeline({ tracking, status }: { tracking: { status: string; not
           return (
             <li key={s} className="relative flex gap-4 pb-6 last:pb-0">
               {i < STATUS_FLOW.length - 1 && <span className={`absolute left-[13px] top-7 h-[calc(100%-1.75rem)] w-px ${done && reached.has(STATUS_FLOW[i + 1]) ? 'bg-teal-400/70' : 'bg-white/10'}`} />}
-              <span className={`relative z-10 grid h-7 w-7 shrink-0 place-items-center rounded-full ${done ? 'bg-teal-grad text-ink-950' : 'border border-white/15 text-white/25'} ${current ? 'shadow-glow ring-4 ring-teal-400/20' : ''}`}>{done ? <CheckCircle2 size={16} /> : <Circle size={12} />}</span>
+              <span className={`relative z-10 grid h-7 w-7 shrink-0 place-items-center rounded-full ${done ? 'bg-teal-grad text-white' : 'border border-white/15 text-white/25'} ${current ? 'shadow-glow ring-4 ring-teal-400/20' : ''}`}>{done ? <CheckCircle2 size={16} /> : <Circle size={12} />}</span>
               <div className="-mt-0.5"><div className={`text-sm font-semibold ${done ? 'text-white' : 'text-white/35'}`}>{STATUS_LABEL[s]}</div>
                 {ev && <div className="text-xs text-white/50">{dateTime(ev.created_at)}{ev.location ? ` · ${ev.location}` : ''}</div>}
                 {ev?.note && <div className="mt-0.5 text-xs text-white/65">{ev.note}</div>}
@@ -40,7 +40,7 @@ export function OrderConfirmation() {
   const { state } = useLocation() as { state: { message?: string; mode?: string } | null };
   const [d, setD] = useState<any>(null);
   const [err, setErr] = useState(false);
-  useSeo({ title: `Order ${number} — SMART21MARKET` });
+  useSeo({ title: `Order ${number} — NDIO` });
   useEffect(() => { get(`/api/orders/number/${number}`).then(setD).catch(() => setErr(true)); }, [number]);
   if (err) return <div className="mx-auto max-w-xl px-4 py-24"><Empty title="Order not found" text="Sign in with the account used for this order." action={<Link to="/account/orders" className="btn-teal">My orders</Link>} /></div>;
   if (!d) return <div className="mx-auto max-w-3xl space-y-4 px-4 py-10"><Skeleton className="h-32" /><Skeleton className="h-64" /></div>;
@@ -49,7 +49,7 @@ export function OrderConfirmation() {
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
       <div className="card-dark relative overflow-hidden p-6 text-center sm:p-10">
         <div className="pointer-events-none absolute -top-24 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-teal-400/25 blur-[80px]" />
-        <div className="relative"><div className="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-full bg-teal-grad text-ink-950 shadow-glow-lg"><CheckCircle2 size={34} /></div>
+        <div className="relative"><div className="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-full bg-teal-grad text-white shadow-glow-lg"><CheckCircle2 size={34} /></div>
           <h1 className="font-display text-2xl font-extrabold sm:text-3xl">Order confirmed</h1>
           <p className="mt-1 text-white/60">Thank you, {o.contact_name.split(' ')[0]}! Your order number is</p>
           <p className="mt-2 font-mono text-xl font-bold text-teal-300">{o.order_number}</p></div>
