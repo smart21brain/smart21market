@@ -7,6 +7,8 @@
   function unit(p) { return p.sale != null && p.sale < p.price ? p.sale : p.price; }
   function stock(p) { return p.variants.reduce(function (s, v) { return s + v.stock; }, 0); }
   function nsizes(p) { var o = {}; p.variants.forEach(function (v) { if (v.size) o[v.size] = 1; }); return Object.keys(o).length; }
+  var IC={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>',cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 7H6"/>',up:'<path d="M12 19V5M5 12l7-7 7 7"/>',flame:'<path d="M12 22c4 0 7-3 7-7 0-3-2-5-3-7-1 2-2 3-3 3 0-4-1-6-4-9-1 4-4 6-4 12 0 4 3 8 7 8z"/>',spark:'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M7.5 8a2.5 2.5 0 1 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 1 1 0 5"/>',truck:'<path d="M1 4h13v12H1zM14 8h5l3 3v5h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'};
+  function ic(n) { return '<svg class="ux-ic" viewBox="0 0 24 24" aria-hidden="true">' + IC[n] + '</svg>'; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function closeM() { $$('.ux-modal').forEach(function (m) { m.remove(); }); }
   function modal(html, cls) { closeM(); var m = document.createElement('div'); m.className = 'ux-modal ' + (cls || ''); m.innerHTML = '<div class="ux-box">' + html + '<button class="ux-x" aria-label="Close">×</button></div>'; m.addEventListener('click', function (e) { if (e.target === m || e.target.classList.contains('ux-x')) closeM(); }); document.body.appendChild(m); return m; }
@@ -61,7 +63,7 @@
 
   /* 4. Light / dark theme */
   var tb = document.createElement('button'); tb.className = 'icon-btn ux-theme'; tb.setAttribute('aria-label', 'Toggle light / dark theme');
-  function theme(t) { document.documentElement.setAttribute('data-theme', t); try { localStorage.setItem('ndio_theme', t); } catch (e) {} var m = $('meta[name=theme-color]'); if (m) m.setAttribute('content', t === 'light' ? '#f4f8fb' : '#0b0f10'); tb.textContent = t === 'light' ? '🌙' : '☀️'; }
+  function theme(t) { document.documentElement.setAttribute('data-theme', t); try { localStorage.setItem('ndio_theme', t); } catch (e) {} var m = $('meta[name=theme-color]'); if (m) m.setAttribute('content', t === 'light' ? '#f4f8fb' : '#0b0f10'); tb.innerHTML = ic(t === 'light' ? 'moon' : 'sun'); }
   var saved = 'dark'; try { saved = localStorage.getItem('ndio_theme') || 'dark'; } catch (e) {}
   theme(saved); tb.onclick = function () { theme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light'); };
   var ha = $('.header-actions'); if (ha) ha.insertBefore(tb, ha.firstChild);
@@ -69,12 +71,12 @@
   /* 9. Voice search */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (SR) $$('#search-form,#search-form-m').forEach(function (f) {
-    var inp = $('input', f), b = document.createElement('button'); b.type = 'button'; b.className = 'ux-mic'; b.textContent = '🎤'; b.setAttribute('aria-label', 'Search by voice'); f.style.position = 'relative'; f.appendChild(b);
+    var inp = $('input', f), b = document.createElement('button'); b.type = 'button'; b.className = 'ux-mic'; b.innerHTML = ic('mic'); b.setAttribute('aria-label', 'Search by voice'); f.style.position = 'relative'; f.appendChild(b);
     b.onclick = function () { var r = new SR(); r.lang = document.documentElement.lang === 'sw' ? 'sw-TZ' : 'en-US'; b.classList.add('on'); r.onresult = function (e) { inp.value = e.results[0][0].transcript; inp.dispatchEvent(new Event('input', { bubbles: true })); f.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true })); }; r.onend = r.onerror = function () { b.classList.remove('on'); }; r.start(); };
   });
 
   /* 10. Back to top */
-  var up = document.createElement('button'); up.className = 'ux-top'; up.textContent = '↑'; up.setAttribute('aria-label', 'Back to top'); up.onclick = function () { scrollTo({ top: 0, behavior: 'smooth' }); }; document.body.appendChild(up);
+  var up = document.createElement('button'); up.className = 'ux-top'; up.innerHTML = ic('up'); up.setAttribute('aria-label', 'Back to top'); up.onclick = function () { scrollTo({ top: 0, behavior: 'smooth' }); }; document.body.appendChild(up);
   addEventListener('scroll', function () { up.classList.toggle('on', scrollY > 600); }, { passive: true });
   var hd = $('.site-header'); if (hd) document.documentElement.style.setProperty('--hh', hd.offsetHeight + 'px');
 
@@ -90,7 +92,7 @@
   function proof() {
     if (shown >= 4 || /checkout|cart|admin/.test(location.hash) || $('.ux-sp')) return;
     var l = PRODUCTS.filter(function (p) { return p.sold >= 10 && stock(p) > 0; }); if (!l.length) return; var p = l[Math.floor(Math.random() * l.length)]; shown++;
-    var d = document.createElement('div'); d.className = 'ux-sp'; d.innerHTML = '🛒 <b>' + p.sold + '</b> people bought <a href="#/product/' + p.slug + '">' + esc(p.name) + '</a><button aria-label="Dismiss">×</button>';
+    var d = document.createElement('div'); d.className = 'ux-sp'; d.innerHTML = ic('cart') + ' <b>' + p.sold + '</b> people bought <a href="#/product/' + p.slug + '">' + esc(p.name) + '</a><button aria-label="Dismiss">×</button>';
     d.querySelector('button').onclick = function () { d.remove(); }; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 6000);
   }
   setTimeout(function () { proof(); setInterval(proof, 28000); }, 9000);
@@ -104,14 +106,14 @@
     /* 10. Category chips */
     if ((r.p === '' || shop) && !$('.ux-chips', main) && window.CATEGORIES) main.insertAdjacentHTML('afterbegin', '<nav class="ux-chips" aria-label="Categories">' + CATEGORIES.map(function (c) { return '<a href="#/shop?category=' + c.slug + '">' + esc(c.name) + '</a>'; }).join('') + '</nav>');
     /* 10. Grid / list toggle */
-    var tools = $('.tools', main); if (shop && tools && !$('.ux-vt', tools)) { var v = document.createElement('button'); v.className = 'ux-vt'; v.textContent = '☰ List'; v.onclick = function () { var g = $('.grid', main); if (!g) return; var on = g.classList.toggle('list-view'); v.textContent = on ? '▦ Grid' : '☰ List'; }; tools.appendChild(v); }
+    var tools = $('.tools', main); if (shop && tools && !$('.ux-vt', tools)) { var v = document.createElement('button'); v.className = 'ux-vt'; v.innerHTML = ic('list') + ' List'; v.onclick = function () { var g = $('.grid', main); if (!g) return; var on = g.classList.toggle('list-view'); v.innerHTML = on ? ic('grid') + ' Grid' : ic('list') + ' List'; }; tools.appendChild(v); }
     if (r.p === '') {
       /* 5. Hero slider */
       var hero = $('.hero', main);
       if (hero && !$('.ux-slider', main)) {
         var code = CFG.promoCodes && Object.keys(CFG.promoCodes)[0], hot = PRODUCTS.filter(function (p) { return p.flashDays; }).length;
-        var sl = [(hot ? ['🔥 Flash deals', hot + ' limited-time offers. Grab them before they end.', '#/flash-deals', 'See deals'] : null), ['✨ New arrivals', 'Fresh products added to the store.', '#/new-arrivals', 'Shop new'], (code ? ['🎁 Promo code ' + code, 'Enter it at checkout to save.', '#/shop', 'Start shopping'] : null), ['🚚 Fast delivery', 'Across Tanzania, with pickup points too.', '#/help/delivery', 'Delivery info']].filter(Boolean);
-        hero.insertAdjacentHTML('afterend', '<div class="ux-slider"><div class="ux-track">' + sl.map(function (s) { return '<div class="ux-slide"><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span><a class="btn" href="' + s[2] + '">' + s[3] + '</a></div>'; }).join('') + '</div><div class="ux-dots">' + sl.map(function (_, i) { return '<i class="' + (i ? '' : 'on') + '"></i>'; }).join('') + '</div></div>');
+        var sl = [(hot ? ['flame|Flash deals', hot + ' limited-time offers. Grab them before they end.', '#/flash-deals', 'See deals'] : null), ['spark|New arrivals', 'Fresh products added to the store.', '#/new-arrivals', 'Shop new'], (code ? ['gift|Promo code ' + code, 'Enter it at checkout to save.', '#/shop', 'Start shopping'] : null), ['truck|Fast delivery', 'Across Tanzania, with pickup points too.', '#/help/delivery', 'Delivery info']].filter(Boolean);
+        hero.insertAdjacentHTML('afterend', '<div class="ux-slider"><div class="ux-track">' + sl.map(function (s) { return '<div class="ux-slide"><b>' + ic(s[0].split('|')[0]) + ' ' + esc(s[0].split('|')[1]) + '</b><span>' + esc(s[1]) + '</span><a class="btn" href="' + s[2] + '">' + s[3] + '</a></div>'; }).join('') + '</div><div class="ux-dots">' + sl.map(function (_, i) { return '<i class="' + (i ? '' : 'on') + '"></i>'; }).join('') + '</div></div>');
         var tr = $('.ux-slider .ux-track'), dots = $$('.ux-dots i'), idx = 0;
         tr.addEventListener('scroll', function () { idx = Math.round(tr.scrollLeft / tr.clientWidth); dots.forEach(function (d, i) { d.classList.toggle('on', i === idx); }); }, { passive: true });
         var t = setInterval(function () { if (!document.body.contains(tr)) return clearInterval(t); tr.scrollTo({ left: ((idx + 1) % sl.length) * tr.clientWidth, behavior: 'smooth' }); }, 5000);

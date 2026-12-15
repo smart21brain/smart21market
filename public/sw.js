@@ -1,6 +1,6 @@
 /* NDIO service worker: instant repeat visits, works on weak connections, offline fallback.
    Bump VERSION whenever you deploy to make every phone fetch fresh files. */
-var VERSION = 'ndio-v3';
+var VERSION = 'ndio-v4';
 var SHELL = ['/', '/index.html', '/css/style.css', '/css/extras.css', '/css/ui.css', '/js/ui.js', '/js/core.js', '/js/api.js', '/js/i18n.js', '/js/features.js', '/js/growth.js', '/js/orders.js', '/js/app.js', '/js/config.js', '/js/products.js', '/manifest.webmanifest', '/favicon-192.png'];
 
 self.addEventListener('install', function (e) {
