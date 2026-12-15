@@ -1,0 +1,50 @@
+/* NDIO UI pack: gallery lightbox, quick view, skeletons, theme, slider, rails, size guide, bundle, voice, view toggle, back-to-top, chips, social proof, fly-to-cart */
+.ux-modal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:16px;animation:uxf .2s}
+@keyframes uxf{from{opacity:0}}
+.ux-box{position:relative;background:var(--ink-800);color:var(--text);border:1px solid var(--line);border-radius:20px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:22px}
+.ux-x{position:absolute;top:8px;right:12px;font-size:30px;line-height:1;color:var(--mute)}
+.ux-modal.lb .ux-box{background:none;border:0;max-width:96vw;max-height:96vh;padding:0;overflow:hidden;display:grid;place-items:center}
+.lb-img{max-width:94vw;max-height:88vh;object-fit:contain;transition:transform .2s;touch-action:none;border-radius:12px}
+.lb .ux-x{color:#fff;z-index:2;top:-4px;right:4px}
+.lb-n{position:absolute;top:50%;transform:translateY(-50%);font-size:44px;color:#fff;background:rgba(0,0,0,.35);border-radius:50%;width:48px;height:48px}
+.lb-p{left:6px}.lb-nx{right:6px}
+.gmain img{cursor:zoom-in}
+.qv-btn{position:absolute;left:50%;top:38%;transform:translateX(-50%);z-index:3;background:rgba(11,15,16,.85);color:#fff;border:1px solid var(--line);padding:8px 16px;border-radius:999px;font-size:13px;opacity:0;transition:.2s;backdrop-filter:blur(6px)}
+.pcard:hover .qv-btn,.qv-btn:focus{opacity:1}
+@media(hover:none){.qv-btn{opacity:1;top:auto;bottom:auto;left:auto;transform:none;right:10px;top:54px;padding:6px 10px;font-size:12px}}
+.qv{display:grid;grid-template-columns:1fr 1fr;gap:22px}.qv img{border-radius:14px;width:100%;aspect-ratio:1;object-fit:cover}
+.qv h3{font-size:22px;margin:4px 0 8px}.qv p{color:var(--mute);font-size:14px}.qv .price b{font-size:22px}.qv .btn{margin-top:14px;width:100%;justify-content:center}
+@media(max-width:600px){.qv{grid-template-columns:1fr}}
+.skel,.pimg{background:linear-gradient(100deg,var(--ink-700) 30%,var(--ink-600) 50%,var(--ink-700) 70%);background-size:300% 100%;animation:uxs 1.3s infinite}
+@keyframes uxs{to{background-position:-300% 0}}
+.skel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;padding:24px 16px;max-width:1200px;margin:auto}
+.skel-grid i{display:block;height:300px;border-radius:16px;background:var(--ink-700)}
+.ux-theme,.ux-mic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:18px}
+.ux-mic{position:absolute;right:46px;top:50%;transform:translateY(-50%);width:32px;height:32px;font-size:15px}.ux-mic.on{background:#e5484d;color:#fff}
+html[data-theme=light]{--bg:#f4f8fb;--ink-900:#fff;--ink-850:#f4f8fb;--ink-800:#fff;--ink-700:#eef3f7;--ink-600:#dfe8ee;--ink-500:#c9d6df;--text:#0b1a24;--mute:rgba(11,26,36,.6);--line:rgba(11,26,36,.12)}
+html[data-theme=light] body::before{background:#f4f8fb}
+html[data-theme=light] .site-header{background:rgba(255,255,255,.92)}
+html[data-theme=light] .card,html[data-theme=light] .glass,html[data-theme=light] .drawer{background:#fff;border-color:var(--line)}
+.ux-slider{max-width:1200px;margin:18px auto;padding:0 16px;position:relative}
+.ux-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none}.ux-track::-webkit-scrollbar{display:none}
+.ux-slide{flex:0 0 100%;scroll-snap-align:center;border-radius:20px;padding:34px 28px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:6px;color:#fff;background:var(--grad)}
+.ux-slide b{font-size:clamp(20px,3.4vw,32px)}.ux-slide span{opacity:.9}.ux-slide .btn{align-self:flex-start;margin-top:8px;background:#fff;color:#0460b8}
+.ux-dots{display:flex;justify-content:center;gap:6px;margin-top:10px}.ux-dots i{width:8px;height:8px;border-radius:9px;background:var(--line);transition:.2s}.ux-dots i.on{width:22px;background:var(--teal)}
+.rail-wrap{position:relative}
+.grid.rail{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;scrollbar-width:none;padding-bottom:6px}.grid.rail::-webkit-scrollbar{display:none}
+.grid.rail>.card{flex:0 0 min(250px,68%);scroll-snap-align:start}
+.rail-a{position:absolute;top:40%;z-index:4;width:38px;height:38px;border-radius:50%;background:var(--ink-800);border:1px solid var(--line);font-size:22px}.rail-a.l{left:-8px}.rail-a.r{right:-8px}
+@media(hover:none){.rail-a{display:none}}
+.ux-sg{margin-left:10px;font-size:13px;color:#7cc3f7;text-decoration:underline}
+.ux-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}.ux-table td,.ux-table th{border:1px solid var(--line);padding:8px;text-align:center}
+.ux-bundle{max-width:1200px;margin:22px auto;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--ink-800)}
+.ux-bundle h3{margin-bottom:12px}.ux-bi{display:flex;align-items:center;gap:10px;padding:6px 0}.ux-bi img{width:54px;height:54px;border-radius:10px;object-fit:cover}.ux-bi span{flex:1;font-size:14px}
+.ux-bt{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px;flex-wrap:wrap}
+.list-view.grid{grid-template-columns:1fr!important}.list-view .pcard{display:grid;grid-template-columns:150px 1fr;gap:12px}
+.ux-vt{margin-left:8px;padding:8px 12px;border:1px solid var(--line);border-radius:10px}
+.ux-top{position:fixed;right:14px;bottom:84px;z-index:60;width:44px;height:44px;border-radius:50%;background:var(--grad);color:#fff;font-size:20px;opacity:0;pointer-events:none;transition:.25s}.ux-top.on{opacity:1;pointer-events:auto}
+.ux-chips{position:sticky;top:var(--hh,64px);z-index:30;display:flex;gap:8px;overflow-x:auto;padding:8px 16px;background:var(--bg);scrollbar-width:none}.ux-chips::-webkit-scrollbar{display:none}
+.ux-chips a{flex:none;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;white-space:nowrap}.ux-chips a:hover{border-color:var(--teal);color:var(--teal)}
+.ux-sp{position:fixed;left:14px;bottom:84px;z-index:70;max-width:300px;background:var(--ink-800);border:1px solid var(--line);border-radius:14px;padding:12px 30px 12px 14px;font-size:13px;box-shadow:0 8px 30px rgba(0,0,0,.35);animation:uxf .3s}
+.ux-sp a{color:var(--teal);font-weight:600}.ux-sp button{position:absolute;top:2px;right:8px;font-size:18px}
+.ux-fly{position:fixed;z-index:300;width:70px;height:70px;border-radius:14px;object-fit:cover;pointer-events:none;transition:transform .7s cubic-bezier(.5,-.2,.8,.4),opacity .7s}
