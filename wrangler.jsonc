@@ -1,9 +1,22 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ndio",
+  "main": "src/worker.js",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./public",
-    "not_found_handling": "single-page-application"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // These paths go through the Worker first; everything else is served straight from /public.
+    "run_worker_first": ["/api/*", "/p/*", "/c/*", "/img/*", "/sitemap.xml", "/robots.txt"]
+  },
+  // 1) Create the database:  npx wrangler d1 create ndio-db   then paste the database_id below.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "ndio-db", "database_id": "PASTE-YOUR-DATABASE-ID-HERE" }
+  ],
+  // 2) Optional, for uploading product photos from the admin panel: npx wrangler r2 bucket create ndio-images, then remove the // below.
+  // "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "ndio-images" }],
+  // Runs every day at 03:00 East Africa Time (00:00 UTC): cancels stale unpaid orders, sends stock/price alerts.
+  "triggers": { "crons": ["0 0 * * *"] },
+  "vars": { "HOLD_HOURS": "72" }
 }

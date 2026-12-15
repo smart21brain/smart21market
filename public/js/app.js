@@ -67,8 +67,9 @@
     return out.filter(function (l) { return l.qty > 0; });
   }
   function subtotalOf(lines) { return lines.reduce(function (s, l) { return s + l.total; }, 0); }
+  function getPromo(code) { return (CFG.promoCodes && CFG.promoCodes[code]) || (NDIO.resolvePromo ? NDIO.resolvePromo(code) : null); }
   function promoDiscount(sub) {
-    var c = CFG.promoCodes[promo]; if (!promo || !c) return { amount: 0, error: promo ? 'Invalid promo code' : '' };
+    var c = getPromo(promo); if (!promo || !c) return { amount: 0, error: promo ? 'Invalid promo code' : '' };
     if (sub < c.minSubtotal) return { amount: 0, error: 'Spend at least ' + money(c.minSubtotal) + ' to use ' + promo };
     return { amount: c.type === 'percent' ? Math.floor(sub * c.value / 100) : Math.min(c.value, sub), error: '' };
   }
@@ -149,7 +150,9 @@
       case 'wishlist': html = pageWishlist(); t = 'Wishlist — ' + CFG.storeName; break;
       case 'help': html = pageHelp(r.arg); t = 'Help centre — ' + CFG.storeName; break;
       case 'legal': html = pageLegal(r.arg); t = 'Legal — ' + CFG.storeName; break;
-      default: html = notFound('Page not found');
+      default:
+        if (NDIO.routes[r.path]) { var cr = NDIO.routes[r.path](r); html = cr.html; t = cr.title || t; }
+        else html = notFound('Page not found');
     }
     setMeta(t, r.path === 'product' && bySlug(r.arg) ? bySlug(r.arg).desc.slice(0, 155) : 'Everything you need. One extraordinary marketplace.');
     main.innerHTML = html; hydrate(main);
@@ -158,6 +161,7 @@
     $$('[data-nav]').forEach(function (a) { a.classList.toggle('active', a.getAttribute('data-nav') === r.path); });
     $('#mobile-menu').hidden = true; $('#mobile-search').hidden = true;
     if (r.path === '') startParticles(); tickCountdowns(); hydrate(document);
+    NDIO.afterRender.forEach(function (fn) { try { fn(r); } catch (e) { if (window.console) console.error(e); } });
   }
   function addJsonLd(p) {
     var s = document.createElement('script'); s.id = 'ld'; s.type = 'application/ld+json';
@@ -294,7 +298,8 @@
       ((l.v.color || l.v.size) ? '<div class="v">' + esc([l.v.color, l.v.size].filter(Boolean).join(' · ')) + '</div>' : '') + (big ? '<div class="v">' + money(l.unit) + (l.unit < l.orig ? ' <s>' + money(l.orig) + '</s>' : '') + '</div>' : '') +
       '<div class="b"><div class="qty"><button data-action="dec" data-pid="' + l.p.id + '" data-vi="' + l.vi + '" aria-label="Decrease">' + icon('minus') + '</button><span>' + l.qty + '</span><button data-action="inc" data-pid="' + l.p.id + '" data-vi="' + l.vi + '" aria-label="Increase"' + (l.qty >= l.v.stock ? ' disabled' : '') + '>' + icon('plus') + '</button></div><b>' + money(l.total) + '</b></div></div></div>';
   }
-  function renderDrawer() {
+  function renderDrawer() { renderDrawerBase(); NDIO.afterDrawer.forEach(function (fn) { try { fn(); } catch (e) { if (window.console) console.error(e); } }); }
+  function renderDrawerBase() {
     var lines = cartLines(), sub = subtotalOf(lines), d = promoDiscount(sub);
     $('#cart-drawer').innerHTML = '<div class="drawer-head"><h2>Your cart <span class="mute" style="font-size:14px;font-weight:400">(' + cartCount() + ')</span></h2><button class="icon-btn" data-action="close-cart" aria-label="Close cart">' + icon('x') + '</button></div>' +
       (lines.length ? '<div class="drawer-body">' + lines.map(function (l) { return lineHtml(l); }).join('') + '</div><div class="drawer-foot"><div class="row"><span>Subtotal</span><span>' + money(sub) + '</span></div>' + (d.amount ? '<div class="row acc"><span>Discount (' + promo + ')</span><span>- ' + money(d.amount) + '</span></div>' : '') + '<p class="mute" style="font-size:12px">Delivery calculated at checkout.</p><a class="btn btn-teal btn-block btn-lg" href="#/checkout" data-action="close-cart">Checkout · ' + money(sub - d.amount) + '</a><a class="btn btn-ghost btn-block" href="#/cart" data-action="close-cart">View full cart</a></div>' :
@@ -347,7 +352,7 @@
   function waText(o) {
     var t = '*New order ' + o.id + '*\n\n';
     o.items.forEach(function (i) { t += '• ' + i.name + (i.variant ? ' (' + i.variant + ')' : '') + ' × ' + i.qty + ' — ' + money(i.total) + '\n'; });
-    t += '\nSubtotal: ' + money(o.subtotal) + (o.discount ? '\nDiscount (' + o.promo + '): -' + money(o.discount) : '') + '\nDelivery: ' + (o.fee ? money(o.fee) : 'Free') + '\n*Total: ' + money(o.total) + '*\n\nPayment method: ' + o.payLabel + '\nDelivery: ' + o.deliveryLabel + '\n\nName: ' + o.customer.name + '\nPhone: ' + o.customer.phone + (o.customer.email ? '\nEmail: ' + o.customer.email : '') + '\nAddress: ' + o.customer.line1 + ', ' + o.customer.city + ', ' + o.customer.region + (o.customer.notes ? '\nNotes: ' + o.customer.notes : '');
+    t += '\nSubtotal: ' + money(o.subtotal) + (o.discount ? '\nDiscount (' + o.promo + '): -' + money(o.discount) : '') + '\nDelivery: ' + (o.fee ? money(o.fee) : 'Free') + '\n*Total: ' + money(o.total) + '*\n\nPayment method: ' + o.payLabel + '\nDelivery: ' + o.deliveryLabel + '\n\nName: ' + o.customer.name + '\nPhone: ' + o.customer.phone + (o.customer.email ? '\nEmail: ' + o.customer.email : '') + '\nAddress: ' + o.customer.line1 + ', ' + o.customer.city + ', ' + o.customer.region + (o.customer.notes ? '\nNotes: ' + o.customer.notes : '') + (o.pickup ? '\nPickup point: ' + o.pickup : '') + (o.ref ? '\nReferral code: ' + o.ref : '');
     return t;
   }
   function waLink(o) { return 'https://wa.me/' + CFG.whatsappNumber.replace(/\D/g, '') + '?text=' + encodeURIComponent(waText(o)); }
@@ -355,9 +360,15 @@
     var lines = cartLines(); if (!lines.length) return; var sub = subtotalOf(lines), d = promoDiscount(sub), dl = deliveryFee(co.region, co.delivery, sub - d.amount), m = CFG.paymentMethods.filter(function (x) { return x.id === co.pay; })[0];
     var o = { id: orderNumber(), date: new Date().toISOString(), status: 'Awaiting confirmation', subtotal: sub, discount: d.amount, promo: d.amount ? promo : '', fee: dl.fee, total: sub - d.amount + dl.fee, pay: co.pay, payLabel: m.label, payInfo: m.info, deliveryLabel: { standard: 'Standard delivery', express: 'Express delivery', pickup: 'Store pickup' }[co.delivery] + ' (' + dl.eta + ')',
       customer: { name: co.name, phone: co.phone, email: co.email, line1: co.line1, city: co.city, region: co.region, notes: co.notes },
-      items: lines.map(function (l) { return { pid: l.p.id, name: l.p.name, variant: [l.v.color, l.v.size].filter(Boolean).join(' / '), qty: l.qty, total: l.total, image: l.p.images[0] }; }) };
+      items: lines.map(function (l) { return { pid: l.p.id, vi: l.vi, name: l.p.name, variant: [l.v.color, l.v.size].filter(Boolean).join(' / '), qty: l.qty, total: l.total, image: l.p.images[0] }; }) };
+    o.delivery = co.delivery;
+    NDIO.beforeOrder.forEach(function (fn) { try { fn(o); } catch (e) { if (window.console) console.error(e); } });
     orders.unshift(o); cart = []; promo = ''; save(); updateBadges(); renderDrawer();
-    window.open(waLink(o), '_blank', 'noopener'); location.hash = '#/order/' + o.id;
+    var online = m.online && NDIO.startOnlinePayment;
+    if (!online) window.open(waLink(o), '_blank', 'noopener');
+    NDIO.afterOrder.forEach(function (fn) { try { fn(o); } catch (e) { if (window.console) console.error(e); } });
+    if (online) { NDIO.startOnlinePayment(o); return; }
+    location.hash = '#/order/' + o.id;
   }
   function pageOrder(id) {
     var o = orders.filter(function (x) { return x.id === id; })[0]; if (!o) return notFound('Order not found on this device');
@@ -442,8 +453,8 @@
   document.addEventListener('submit', function (e) {
     var id = e.target.id;
     if (id === 'search-form' || id === 'search-form-m') { e.preventDefault(); var v = $('input', e.target).value.trim(); location.hash = '#/shop' + (v ? '?q=' + encodeURIComponent(v) : ''); }
-    else if (id === 'promo-form') { e.preventDefault(); var c = $('#promo-input').value.trim().toUpperCase(); if (!CFG.promoCodes[c]) { toast('Invalid promo code', true); return; } var d = (promo = c, promoDiscount(subtotalOf(cartLines()))); if (d.error) { promo = ''; toast(d.error, true); return; } save(); toast('Promo code ' + c + ' applied'); render(); renderDrawer(); }
-    else if (id === 'newsletter-form') { e.preventDefault(); var em = $('input', e.target).value.trim(); var subs = store.get('s21_subs', []); if (subs.indexOf(em) < 0) subs.push(em); store.set('s21_subs', subs); e.target.reset(); toast('Thanks for subscribing!'); }
+    else if (id === 'promo-form') { e.preventDefault(); var c = $('#promo-input').value.trim().toUpperCase(); if (!getPromo(c)) { toast('Invalid promo code', true); return; } var d = (promo = c, promoDiscount(subtotalOf(cartLines()))); if (d.error) { promo = ''; toast(d.error, true); return; } save(); toast('Promo code ' + c + ' applied'); render(); renderDrawer(); }
+    else if (id === 'newsletter-form') { e.preventDefault(); var em = $('input', e.target).value.trim(); var subs = store.get('s21_subs', []); if (subs.indexOf(em) < 0) subs.push(em); store.set('s21_subs', subs); e.target.reset(); toast('Thanks for subscribing!'); if (NDIO.onSubscribe) NDIO.onSubscribe(em); }
   });
   $('#backdrop').addEventListener('click', closeCart);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeCart(); closeSheet(); } });
@@ -474,6 +485,12 @@
   }
 
   /* ---------------- boot ---------------- */
+  Object.assign(NDIO, { CFG: CFG, PRODUCTS: PRODUCTS, CATEGORIES: CATEGORIES, $: $, $$: $$, esc: esc, money: money, icon: icon, hydrate: hydrate, toast: toast, store: store, byId: byId, bySlug: bySlug, catName: catName,
+    unit: unit, orig: orig, pct: pct, totalStock: totalStock, sizes: sizes, colors: colors, firstInStock: firstInStock, starsHtml: starsHtml, card: card, grid: grid, sectionHead: sectionHead, notFound: notFound, route: route,
+    render: function () { render(); }, addToCart: addToCart, cartLines: cartLines, subtotalOf: subtotalOf, promoDiscount: promoDiscount, deliveryFee: deliveryFee, waLink: waLink, waText: waText, save: save, openCart: openCart,
+    getCo: function () { return co; }, getOrders: function () { return orders; }, setOrders: function (o) { orders = o; save(); }, getWish: function () { return wish; }, setWish: function (w) { wish = w; save(); updateBadges(); },
+    getPromoCode: function () { return promo; }, setPromoCode: function (c) { promo = c; save(); }, getSel: function () { return sel; }, selVariantIndex: selVariantIndex, ICONS: ICONS, updateBadges: updateBadges, renderDrawer: renderDrawer, brandSlug: brandSlug });
+  NDIO.inits.forEach(function (fn) { try { fn(); } catch (e) { if (window.console) console.error(e); } });
   hydrate(document); $('#year').textContent = new Date().getFullYear();
   $('#footer-contact').innerHTML = '<li>' + icon('pin') + esc(CFG.address) + '</li><li>' + icon('mail') + esc(CFG.supportEmail) + '</li><li>' + icon('phone') + esc(CFG.supportPhone) + '</li>';
   updateBadges(); renderDrawer(); render();
