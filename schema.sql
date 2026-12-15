@@ -1,0 +1,21 @@
+-- NDIO backend schema (Cloudflare D1). Safe to run more than once.
+CREATE TABLE IF NOT EXISTS products (id INTEGER PRIMARY KEY, slug TEXT UNIQUE NOT NULL, data TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1, updated_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS stock (pid INTEGER NOT NULL, vi INTEGER NOT NULL, qty INTEGER NOT NULL, PRIMARY KEY (pid, vi));
+CREATE TABLE IF NOT EXISTS customers (id INTEGER PRIMARY KEY AUTOINCREMENT, phone TEXT NOT NULL, phone9 TEXT UNIQUE NOT NULL, name TEXT, email TEXT, pass_hash TEXT NOT NULL, salt TEXT NOT NULL, addresses TEXT NOT NULL DEFAULT '[]', wishlist TEXT NOT NULL DEFAULT '[]', created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS orders (
+  id TEXT PRIMARY KEY, customer_id INTEGER, phone TEXT NOT NULL, phone9 TEXT NOT NULL, name TEXT, email TEXT, customer TEXT NOT NULL, items TEXT NOT NULL,
+  subtotal INTEGER NOT NULL, discount INTEGER NOT NULL DEFAULT 0, fee INTEGER NOT NULL DEFAULT 0, total INTEGER NOT NULL, promo TEXT, ref TEXT,
+  pay_method TEXT NOT NULL, pay_status TEXT NOT NULL DEFAULT 'unpaid', pay_ref TEXT, status TEXT NOT NULL DEFAULT 'pending',
+  delivery TEXT, delivery_label TEXT, pickup TEXT, lang TEXT DEFAULT 'en', stock_held INTEGER NOT NULL DEFAULT 1, admin_note TEXT, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS orders_phone9 ON orders(phone9);
+CREATE INDEX IF NOT EXISTS orders_customer ON orders(customer_id);
+CREATE INDEX IF NOT EXISTS orders_status ON orders(status, created_at);
+CREATE TABLE IF NOT EXISTS order_events (id INTEGER PRIMARY KEY AUTOINCREMENT, order_id TEXT NOT NULL, status TEXT NOT NULL, note TEXT, at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS order_events_order ON order_events(order_id);
+CREATE TABLE IF NOT EXISTS reviews (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER NOT NULL, rating INTEGER NOT NULL, name TEXT, title TEXT, body TEXT, photos TEXT NOT NULL DEFAULT '[]', verified INTEGER NOT NULL DEFAULT 0, order_id TEXT, status TEXT NOT NULL DEFAULT 'pending', created_at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS reviews_pid ON reviews(pid, status);
+CREATE TABLE IF NOT EXISTS alerts (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER NOT NULL, kind TEXT NOT NULL, contact TEXT NOT NULL, price INTEGER, created_at INTEGER NOT NULL, notified_at INTEGER);
+CREATE TABLE IF NOT EXISTS subscribers (email TEXT PRIMARY KEY, created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS referrals (code TEXT PRIMARY KEY, created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS referral_uses (phone9 TEXT PRIMARY KEY, code TEXT NOT NULL, order_id TEXT NOT NULL, created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS rate (k TEXT PRIMARY KEY, n INTEGER NOT NULL, reset_at INTEGER NOT NULL);
